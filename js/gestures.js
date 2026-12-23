@@ -3,9 +3,11 @@ import { $, toast } from './utils.js';
 import { stepPhoto, showing } from './photos.js';
 import { setMode } from './demo.js';
 
-const base = 'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.3';
-const model =
-    'https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task';
+const local = window.GESTURE_ROOT;
+const base = local || 'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.3';
+const model = local
+    ? local + '/hand_landmarker.task'
+    : 'https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task';
 let epoch = 0,
     detector = null,
     stream = null,
@@ -43,7 +45,7 @@ export async function toggleCamera() {
     try {
         if (!navigator.mediaDevices?.getUserMedia) throw Error('无法访问摄像头');
         const { FilesetResolver, HandLandmarker } = await import(
-            'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.3/+esm'
+            local ? local + '/vision_bundle.mjs' : base + '/+esm'
         );
         if (token !== epoch) return;
         const vision = await FilesetResolver.forVisionTasks(base + '/wasm');
