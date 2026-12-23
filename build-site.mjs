@@ -77,5 +77,5 @@ emit(
         'assets/demo/sources.txt',
     ]
         .map((name) => readFileSync(name, 'utf8'))
-        .join('\n\n') + '\nSource: https://github.com/weiyifeng/christmas-memories\n',
+        .join('\n\n') + '\nSource: https://github.com/weiyifeng/christmas-memories-3d-tree\n',
 );
