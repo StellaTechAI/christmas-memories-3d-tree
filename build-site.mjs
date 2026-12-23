@@ -48,9 +48,10 @@ const html = readFileSync('index.html', 'utf8')
         () =>
             '<script>window.EMBEDDED_PHOTOS=' +
             JSON.stringify(pictures) +
-            ';window.GESTURE_ROOT="./' +
+            // Dynamic imports run from the bundle in static/. Resolve the model directory from the page.
+            ';window.GESTURE_ROOT=new URL("./' +
             runtime +
-            '";</script>\n<script src="' +
+            '",document.baseURI).href;</script>\n<script src="' +
             js +
             '"></script>',
     );
