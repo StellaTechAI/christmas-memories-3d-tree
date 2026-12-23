@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#061122">
+<title>圣诞留影 · Merry Christmas</title>
+<meta name="description" content="在会下雪的圣诞树上挂起照片，轻触或用手势让灯光散成星云。照片只在浏览器中处理。">
+<meta property="og:title" content="圣诞留影 · Merry Christmas">
+<meta property="og:description" content="在闪烁的圣诞树上，挂起你的照片。">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ctext y='53' font-size='56'%3E%F0%9F%8E%84%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
+</script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<symbol id="tree" viewBox="0 0 24 24"><path d="M12 2 6.5 9h3L4 15h4l-5 5h18l-5-5h4l-5.5-6h3ZM12 20v2"/></symbol>
+<symbol id="stars" viewBox="0 0 24 24"><path d="M9.5 4C8 11 8 11 2 12.5c6 1.5 6 1.5 7.5 8.5 1.5-7 1.5-7 7.5-8.5C11 11 11 11 9.5 4ZM18 2v6m-3-3h6m-2 11v5m-2.5-2.5h5"/></symbol>
+<symbol id="photos" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="9" cy="9" r="1.6"/><path d="m3 17 5-4 4 3 4-5 5 5"/></symbol>
+<symbol id="save" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></symbol>
+<symbol id="add" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+<symbol id="hand" viewBox="0 0 24 24"><path d="M7.2 13.8V5a1.5 1.5 0 0 1 3 0v6-7.5a1.5 1.5 0 0 1 3 0V11 5a1.5 1.5 0 0 1 3 0v6.5V8a1.5 1.5 0 0 1 3 0v7c0 4.5-2.7 7-6.7 7-3.1 0-4.8-1.9-6.4-4l-3.2-4.6c-1-1.6.8-3.2 2.2-2Z"/></symbol>
+<symbol id="help" viewBox="0 0 24 24"><path d="M7.4 8a4.6 4.6 0 1 1 7 4c-2.4 1.5-2.4 1.7-2.4 3M12 19h.01" stroke-width="2"/></symbol>
+<symbol id="next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path d="M7 4.8v14.4L19 12Z" fill="currentColor"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="3"/></symbol>
+<symbol id="flake" viewBox="0 0 40 40"><g id="branch"><path d="M20 1v38m-5-33 5 5 5-5M15 34l5-5 5 5"/></g><use href="#branch" transform="rotate(60 20 20)"/><use href="#branch" transform="rotate(120 20 20)"/><path d="M20 13l6 3.5v7L20 27l-6-3.5v-7Z"/></symbol>
+</defs>
+</svg>
+<div id="canvas-container" aria-label="可拖动旋转和缩放的三维圣诞树"></div>
+<div id="loader"><svg><use href="#flake"/></svg><span>正在点亮圣诞树</span></div>
+<div id="app">
+    <div id="masthead">
+        <div class="brand"><svg><use href="#flake"/></svg><div>圣诞留影<small>CHRISTMAS MEMORIES</small></div></div>
+        <h1>Merry Christmas</h1>
+        <div class="tools">
+            <button class="glass" id="camera-btn" title="开启或关闭手势控制" aria-label="手势控制" aria-pressed="false"><svg><use href="#hand"/></svg><span>手势控制</span></button>
+            <button class="circle glass" id="save-btn" aria-label="保存画面" title="保存画面"><svg><use href="#save"/></svg></button>
+            <button class="circle glass" id="help-btn" aria-label="玩法说明" title="玩法说明"><svg><use href="#help"/></svg></button>
+        </div>
+    </div>
+    <div id="webcam-wrapper" hidden>
+        <video id="webcam" autoplay muted playsinline></video>
+        <div id="debug-info"></div><div id="status-info"></div>
+    </div>
+    <div class="bottom">
+        <div id="import">
+            <button id="upload" aria-label="添加照片" class="glass" aria-expanded="false" aria-controls="import-options"><svg><use href="#add"/></svg>添加照片</button>
+            <div id="import-options" class="glass" hidden>
+                <button id="choose-files">选择照片</button><button id="choose-folder">选择文件夹</button>
+                <button id="restore" hidden>恢复示例照片</button>
+                <p id="import-note">首次添加会替换示例照片。照片仅在本页显示，刷新后清除。</p>
+            </div>
+            <input type="file" id="file-input" multiple accept="image/*" hidden>
+            <input type="file" id="folder-input" webkitdirectory multiple hidden>
+        </div>
+        <nav class="glass" aria-label="切换场景">
+            <button id="tree-btn" aria-pressed="true"><svg><use href="#tree"/></svg>圣诞树</button>
+            <button id="scatter-btn" aria-pressed="false"><svg><use href="#stars"/></svg>星云</button>
+            <button id="gallery-btn"><svg><use href="#photos"/></svg>相册<span id="count"></span></button>
+        </nav>
+        <button id="auto" aria-label="自动播放" class="glass" aria-pressed="false"><svg><use href="#play"/></svg><span>自动播放</span></button>
+    </div>
+</div>
+<div id="viewer" role="dialog" aria-modal="true" aria-label="浏览照片" hidden>
+    <div id="picture"><img id="enlarged" alt="放大的照片" draggable="false"></div>
+    <button id="leave" class="circle glass" aria-label="关闭相册"><svg><use href="#close"/></svg></button>
+    <span id="number" aria-live="polite"></span>
+    <div id="browse">
+        <button id="previous" class="circle glass" aria-label="上一张"><svg><use href="#next"/></svg></button>
+        <div id="strip" aria-label="相册缩略图"></div>
+        <button id="next-btn" class="circle glass" aria-label="下一张"><svg><use href="#next"/></svg></button>
+    </div>
+</div>
+<dialog id="help-panel" class="panel">
+    <button class="circle glass" aria-label="关闭说明" id="dismiss"><svg><use href="#close"/></svg></button>
+    <h2>圣诞留影</h2>
+    <p>拖动旋转，滚轮或双指缩放。点照片放大，左右滑动翻页，也可点下方缩略图跳转。轻点画面空白处返回。</p>
+    <p>开启手势控制后，握拳聚成树，张开手掌散开，移动手掌旋转星云。捏合拇指和食指看照片，松开再捏合可换下一张。</p>
+    <p>选择照片或文件夹会替换示例图，之后可继续添加，最多 120 张。仅在当前页面处理，刷新后清除。</p>
+    <div class="keys"><kbd>T</kbd> 聚树 <kbd>S</kbd> 星云 <kbd>H</kbd> 隐藏界面 <kbd>Esc</kbd> 返回</div>
+    <button id="reset">恢复初始视角</button>
+</dialog>
+<div role="status" id="message" hidden></div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

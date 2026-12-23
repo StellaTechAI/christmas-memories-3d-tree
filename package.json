@@ -1,0 +1,14 @@
+{
+    "name": "christmas-memories",
+    "private": true,
+    "type": "module",
+    "scripts": {
+        "build": "esbuild js/main.js --bundle --format=iife --target=es2020 --minify --outfile=dist/bundle.js && node pack.mjs"
+    },
+    "dependencies": {
+        "three": "0.160.0"
+    },
+    "devDependencies": {
+        "esbuild": "0.25.12"
+    }
+}
