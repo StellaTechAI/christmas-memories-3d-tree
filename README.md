@@ -7,9 +7,9 @@
 把照片挂上会下雪的圣诞树，张开手掌，让它们在星光中散开。  
 Hang your photos on a snowy Christmas tree. Open your hand to scatter them among the stars.
 
-**[在线体验 · Live demo](https://christmas.stella.net.cn/)**　·　[自动播放 · Autoplay](https://christmas.stella.net.cn/?demo=1)　·　[下载单文件版 · Download HTML](https://github.com/weiyifeng/christmas-memories-3d-tree/raw/refs/heads/main/docs/index.html)
+**[在线体验 · Live demo](https://christmas.stella.net.cn/)**　·　[自动播放 · Autoplay](https://christmas.stella.net.cn/?demo=1)　·　[下载单文件版 · Download HTML](https://github.com/StellaTechAI/christmas-memories-3d-tree/raw/refs/heads/main/docs/index.html)
 
-[https://christmas.stella.net.cn](https://christmas.stella.net.cn/)　·　[备用演示 · Mirror](https://weiyifeng.github.io/christmas-memories-3d-tree/)
+[https://christmas.stella.net.cn](https://christmas.stella.net.cn/)　·　[备用演示 · Mirror](https://stellatechai.github.io/christmas-memories-3d-tree/)
 
 [![圣诞树 · Christmas tree](assets/tree-preview.png)](https://christmas.stella.net.cn/)
 
